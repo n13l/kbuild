@@ -171,13 +171,8 @@ asinstr += $(call as-instr,crc32l %eax$(comma)%eax,-DCONFIG_AS_CRC32=1)
 avx_instr := $(call as-instr,vxorps %ymm0$(comma)%ymm1$(comma)%ymm2,-DCONFIG_AS_AVX=1)
 avx2_instr :=$(call as-instr,vpbroadcastb %xmm0$(comma)%ymm1,-DCONFIG_AS_AVX2=1)
 
-# Detect build-host CPU features for crypto dispatch
-cpu_has_sha_ni := $(shell grep -qw sha_ni /proc/cpuinfo 2>/dev/null && echo -DCONFIG_X86_HAS_SHA_NI=1)
-cpu_has_avx    := $(shell grep -qw avx /proc/cpuinfo 2>/dev/null && echo -DCONFIG_X86_HAS_AVX=1)
-
 KBUILD_AFLAGS += $(cfi) $(cfi-sigframe) $(cfi-sections) $(asinstr) $(avx_instr) $(avx2_instr)
 KBUILD_CFLAGS += $(cfi) $(cfi-sigframe) $(cfi-sections) $(asinstr) $(avx_instr) $(avx2_instr)
-KBUILD_CFLAGS += $(cpu_has_sha_ni) $(cpu_has_avx)
 
 #LDFLAGS := -m elf_$(UTS_MACHINE)
 
